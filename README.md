@@ -1,6 +1,6 @@
 # k-text-rope
 
-K0034 · 大文本编辑 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0034 · 大文本编辑 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 分块绳索文本编辑器，按固定块长维护有界文本分片，支持任意合法偏移的原子删除与插入拼接并可完整还原。
 
@@ -11,7 +11,7 @@ K0034 · 大文本编辑 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import text_rope;`：
 
 ```sh
-k add kense-labs/k-text-rope --version "^0.1.0"
+k add kense-labs/k-text-rope --version "^0.1.1"
 k lock
 k audit
 ```
