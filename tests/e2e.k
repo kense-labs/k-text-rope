@@ -19,5 +19,13 @@ fn main() {
 
     // 03: delete all back to empty
     assert(text_rope::splice_text(r, 0, 11, "") == 0 && r.total_len == 0 && r.n_chunks == 0);
+
+    // 04: invalid config & capacity exceeded
+    var bad_r = text_rope::Rope { chunk_cap: 0, max_chunks: 4, .. };
+    assert(text_rope::splice_text(bad_r, 0, 0, "a") == 1);
+    var tiny_r = text_rope::Rope { chunk_cap: 4, max_chunks: 1, .. };
+    let rc_cap = text_rope::splice_text(tiny_r, 0, 0, "12345");
+    assert(rc_cap == 2 && text_rope::rope_diagnostic(rc_cap) == "rope capacity exceeded");
+    assert(text_rope::rope_diagnostic(0) == "ok");
     print("E2E OK");
 }
