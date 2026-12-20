@@ -1,4 +1,4 @@
-namespace core;
+namespace text_rope_core;
 import std;
 
 fn flatten_chunks(buf: const u8[:], lens: i64[16], n_chunks: i64, chunk_cap: i64, out: u8[>..]&) {

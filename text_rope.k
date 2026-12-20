@@ -1,6 +1,6 @@
 namespace text_rope;
 import std;
-import .internal.core;
+import .internal.text_rope_core;
 
 struct Rope {
     chunk_cap:  i64     = 16,
@@ -18,7 +18,7 @@ fn rope_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn materialize(r: Rope, out: u8[>..]&) {
-    core::flatten_chunks(r.storage[..], r.lens, r.n_chunks, r.chunk_cap, out);
+    text_rope_core::flatten_chunks(r.storage[..], r.lens, r.n_chunks, r.chunk_cap, out);
 }
 
 fn splice_text(r: Rope&, pos: i64, del_len: i64, ins: const u8[:]) -> i64 {
@@ -34,9 +34,9 @@ fn splice_text(r: Rope&, pos: i64, del_len: i64, ins: const u8[:]) -> i64 {
         return 2;
     }
     var flat: u8[>..] = [];
-    core::flatten_chunks(r.storage[..], r.lens, r.n_chunks, r.chunk_cap, flat);
+    text_rope_core::flatten_chunks(r.storage[..], r.lens, r.n_chunks, r.chunk_cap, flat);
     var merged: u8[>..] = [];
-    core::splice_flat(flat[..], pos, del_len, ins, merged);
+    text_rope_core::splice_flat(flat[..], pos, del_len, ins, merged);
     // Repack into balanced chunks of size <= chunk_cap
     var nc: i64 = 0;
     var p:  i64 = 0;
